@@ -1,0 +1,32 @@
+CREATE TABLE STUDENTS(
+    S_ID INT PRIMARY KEY,
+    NAME VARCHAR(30)
+);
+CREATE TABLE COURSES(
+    C_ID INT PRIMARY KEY,
+    NAME VARCHAR(50)
+);
+CREATE TABLE CONNECTION(
+    S_ID INT,
+    C_ID INT,
+    FOREIGN KEY (S_ID) REFERENCES STUDENTS(S_ID),
+    FOREIGN KEY (C_ID) REFERENCES COURSES(C_ID)
+);
+INSERT INTO STUDENTS
+VALUES (1,"A"),
+       (2,"B"),
+       (3,"C");
+INSERT INTO COURSES
+VALUES (101,"DBMS"),
+       (102,"ML"),
+       (103,"OS");
+INSERT INTO CONNECTION
+VALUES (1,101),
+       (1,102),
+       (1,103),
+       (2,101),
+       (2,102),
+       (2,103),
+       (3,101),
+       (3,102),
+       (3,103); 
