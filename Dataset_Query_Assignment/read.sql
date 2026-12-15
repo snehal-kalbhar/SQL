@@ -33,3 +33,18 @@ ORDER BY age DESC;
 -- 7 FIND STUDENTS AGED BETWEEN 20 AND 23
 SELECT * FROM students
 WHERE age>=20 AND age<=23;
+
+-- 8 FIND STUDENTS FROM PUNE
+SELECT student_name, city FROM students S 
+JOIN student_profiles SP 
+ON S.student_id=SP.student_id
+WHERE city='Pune';
+
+-- 9 COUNT THE TOTAL NUMBER OF STUDENTS
+SELECT COUNT(*) AS Student_Count FROM students;
+
+-- 10 FIND THE AVERAGE AGE OF STUDENTS
+SELECT AVG(age) as Average_Age_Of_Student FROM students;
+
+-- 11 FIND THE MAXIMUM AGE OF STUDENTS
+SELECT MAX(age) AS MAX_AGE FROM students;
