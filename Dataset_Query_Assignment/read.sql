@@ -61,3 +61,71 @@ SELECT department_name, COUNT(*) AS Student_Count FROM students S
 JOIN departments D 
 ON S.department_id=D.department_id
 GROUP BY department_name;
+
+-- 15 FIND THE AVERAGE AGE OF STUDENTS IN EACH DEPARTMENT
+SELECT department_name , AVG(age) AS Average_Age_Of_Student FROM students S 
+JOIN departments D 
+ON S.department_id=D.department_id
+GROUP BY department_name;
+
+-- 16 DISPLAY DEPARTMENTS HAVING MORE THAN 2 STUDENTS
+SELECT department_name FROM students S 
+JOIN departments D 
+ON S.department_id=D.department_id
+GROUP BY department_name
+HAVING COUNT(*)>2;
+
+-- 17 FIND THE HIGHEST COURSE FEE
+SELECT MAX(fees) AS HIGHEST_COURSE_FEE FROM courses;
+
+-- 18 FIND THE TOTAL NUMBER OF ENROLLMENTS IN EACH COURSE
+SELECT course_name, COUNT(*) AS TOTAL_ENROLLMENTS FROM courses C 
+JOIN enrollments E 
+ON E.course_id=C.course_id
+GROUP BY course_name;
+
+-- 19 DISPLAY STUDENT NAMES WITH THEIR DEPARTMENT NAMES
+SELECT student_name, department_name FROM students S 
+JOIN departments D 
+ON S.department_id=D.department_id;
+
+-- 20 DISPLAY STUDENT NAMES WITH THEIR PHONE NUMBERS
+SELECT student_name, phone FROM students S 
+JOIN student_profiles SP
+ON S.student_id=SP.student_id;
+
+-- 21 DISPLAY STUDENT NAMES WITH THEIR CITY
+SELECT student_name, city FROM students S 
+JOIN student_profiles SP
+ON S.student_id=SP.student_id;
+
+-- 22 DISPLAY STUDENT NAMES WITH THEIR ENROLLED COURSE NAMES
+SELECT student_name, course_name FROM students S 
+JOIN enrollments E
+ON S.student_id=E.student_id
+JOIN courses C
+ON E.course_id=C.course_id;
+
+-- 23 DISPLAY STUDENT NAMES, COURSE NAMES AND MARKS
+SELECT student_name, course_name, marks FROM students S 
+JOIN enrollments E
+ON S.student_id=E.student_id
+JOIN courses C
+ON E.course_id=C.course_id;
+
+-- 24 DISPLAY ALL COURSES WITH THE NUMBER OF STUDENTS ENROLLED
+SELECT course_name, COUNT(*) AS TOTAL_ENROLLMENTS FROM students S 
+JOIN enrollments E
+ON S.student_id=E.student_id
+JOIN courses C
+ON E.course_id=C.course_id
+GROUP BY course_name;
+
+-- 25 FIND STUDENTS ENROLLED IN MORE THAN 1 COURSE
+SELECT student_name FROM students S 
+JOIN enrollments E
+ON S.student_id=E.student_id
+JOIN courses C
+ON E.course_id=C.course_id
+GROUP BY student_name
+HAVING COUNT(*)>1;
