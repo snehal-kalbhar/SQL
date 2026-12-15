@@ -129,3 +129,73 @@ JOIN courses C
 ON E.course_id=C.course_id
 GROUP BY student_name
 HAVING COUNT(*)>1;
+
+-- 26 DISPLAY DEPARTMENT NAMES WITH THEIR STUDENT COUNT 
+SELECT department_name, COUNT(*) AS Student_Count FROM students S 
+JOIN departments D 
+ON S.department_id=D.department_id
+GROUP BY department_name;
+
+-- 27 DISPLAY STUDENT NAMES,DEPARTMENT NAME AND COURSE NAMES 
+SELECT student_name, department_name, course_name FROM departments D
+JOIN students S
+ON D.department_id=S.department_id
+JOIN enrollments E
+ON S.student_id=E.student_id
+JOIN courses C
+ON E.course_id=C.course_id;
+
+-- 28 FIND STUDENTS WHO HAVE NOT ENROLLED IN ANY COURSE
+SELECT * FROM students S
+JOIN enrollments E 
+ON S.student_id=E.student_id
+WHERE course_id IS NULL;
+
+-- 29 FIND STUDENTS WHOSE AGE IS GREATER THAN THE AVERAGE AGE 
+SELECT * FROM students
+WHERE AGE>(
+                SELECT AVG(age) FROM students
+            );
+
+-- 30 FIND STUDENTS WHO SCORED MORE THAN 85 MARKS
+SELECT student_name, marks FROM students S
+JOIN enrollments E 
+ON S.student_id=E.student_id
+WHERE marks>85;
+
+-- 31 FIND STUDENT WHO SCORED HIGHEST MARKS
+SELECT student_name, marks FROM students S
+JOIN enrollments E 
+ON S.student_id=E.student_id
+WHERE marks=(
+    SELECT MAX(marks) FROM enrollments 
+);
+
+-- 32 FIND COURSES WHOSE FEES IS GREATER THAN THE AVERAGE COURSE FEE 
+SELECT * FROM courses
+WHERE fees>(
+                SELECT AVG(fees) FROM courses
+            );
+
+-- 33 FIND STUDENTS WHO ENROLLED IN JAVA
+SELECT * FROM students S
+JOIN enrollments E 
+ON S.student_id=E.student_id
+JOIN courses C 
+ON C.course_id=E.course_id
+WHERE course_name='Java';
+
+-- 34 FIND STUDENTS WHO ENROLLED IN BOTH JAVA AND PYTHON
+SELECT student_name FROM students S
+JOIN enrollments E 
+ON S.student_id=E.student_id
+JOIN courses C 
+ON C.course_id=E.course_id
+GROUP BY student_name
+HAVING course_name='Java';
+
+-- 35 FIND THE DEPARTMENT HAVING THE MAXIMUM NUMBER OF STUDENTS 
+    SELECT department_name, MAX(*) FROM students S 
+    JOIN departments D 
+    ON S.department_id=D.department_id
+    GROUP BY department_name;
