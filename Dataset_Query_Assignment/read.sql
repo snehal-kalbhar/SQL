@@ -4,6 +4,32 @@ SELECT * FROM student_profiles;
 SELECT * FROM courses;
 SELECT * FROM enrollments;
 SHOW TABLES;
+
+-- 1 display all students//
 SELECT student_name FROM students;
+
+-- 2 display students older than 21//
 SELECT student_name,age FROM students
 where age>21;
+
+-- 3 find all female students
+SELECT * FROM students
+WHERE gender='Female';
+
+-- 4 Display students belonging to the CS department
+SELECT student_name FROM students S 
+JOIN departments D 
+ON S.department_id=D.department_id
+WHERE department_name='Computer Science';
+
+-- 5 find students whose name starts with a
+SELECT * FROM students
+WHERE LEFT(student_name,1)='A' OR LEFT(student_name,1)='a';
+
+-- 6 Display students in descending order of age
+SELECT * FROM students
+ORDER BY age DESC;
+
+-- 7 FIND STUDENTS AGED BETWEEN 20 AND 23
+SELECT * FROM students
+WHERE age>=20 AND age<=23;
