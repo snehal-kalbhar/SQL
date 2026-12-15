@@ -48,3 +48,16 @@ SELECT AVG(age) as Average_Age_Of_Student FROM students;
 
 -- 11 FIND THE MAXIMUM AGE OF STUDENTS
 SELECT MAX(age) AS MAX_AGE FROM students;
+
+-- 12 FIND THE MINIMUM AGE OF STUDENTS
+SELECT MIN(age) AS MIN_AGE FROM students;
+
+-- 13 COUNT MALE AND FEMALE STUDENTS
+SELECT gender, COUNT(*) AS TOTAL_COUNT FROM students
+GROUP BY gender;
+
+-- 14 FIND THE TOTAL NUMBER OF STUDENTS IN EACH DEPARTMENT 
+SELECT department_name, COUNT(*) AS Student_Count FROM students S 
+JOIN departments D 
+ON S.department_id=D.department_id
+GROUP BY department_name;
