@@ -217,3 +217,11 @@ SELECT course_name, AVG(marks) FROM courses C
 JOIN enrollments E 
 ON C.course_id=E.course_id
 GROUP BY course_name;
+
+-- 39 find students who enrolled in Java but not Python
+SELECT student_name, CONTAINS(course_name='Java') FROM students S 
+JOIN enrollments E 
+ON S.student_id=E.student_id
+JOIN courses C 
+ON E.course_id=C.course_id
+GROUP BY student_name;
