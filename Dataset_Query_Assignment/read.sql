@@ -202,12 +202,18 @@ HAVING COUNT(*)=MAX(TOTAL_COUNT);
 
 -- 36 FIND THE SECOND HIGHEST MARKS USING A SUBQUERY
 SELECT MAX(marks) AS SEC_HIGHEST_MARKS FROM enrollments
-WHERE MAX(marks)<(
-    SELECT MAX(marks) FROM enrollments;
+WHERE marks<(
+    SELECT MAX(marks) FROM enrollments
 );
 
 -- 37 FIND THE COURSE HAVING THE MAXIMUM NUMBER OF ENROLLMENTS
 SELECT course_name, COUNT(*) FROM courses C 
+JOIN enrollments E 
+ON C.course_id=E.course_id
+GROUP BY course_name;
+
+-- 38 find the course having the highest average marks
+SELECT course_name, AVG(marks) FROM courses C 
 JOIN enrollments E 
 ON C.course_id=E.course_id
 GROUP BY course_name;
