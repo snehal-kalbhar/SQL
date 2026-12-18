@@ -230,6 +230,15 @@ GROUP BY course_name
 );
 SELECT course_name, MAX(AVG_MARKS) FROM COURSES_AVG_MARKS;
 
+-- 39 find students who enrolled in Java but not Python
+SELECT student_name FROM students S 
+JOIN enrollments E 
+ON S.student_id=E.student_id
+JOIN courses C 
+ON E.course_id=C.course_id
+GROUP BY student_name
+HAVING course_name IN ('Java') AND NOT IN ('Python');
+
 
 
 
