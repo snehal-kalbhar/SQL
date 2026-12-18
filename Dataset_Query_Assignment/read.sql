@@ -183,7 +183,7 @@ JOIN enrollments E
 ON S.student_id=E.student_id
 JOIN courses C 
 ON C.course_id=E.course_id
-WHERE course_name='Java';
+WHERE course_name IN ('Java');
 
 -- 34 FIND STUDENTS WHO ENROLLED IN BOTH JAVA AND PYTHON
 SELECT student_name, COUNT(*) FROM students S
@@ -192,7 +192,7 @@ ON S.student_id=E.student_id
 JOIN courses C 
 ON C.course_id=E.course_id
 GROUP BY student_name
-HAVING course_name IN('Java','Python');
+HAVING course_name IN ('Java','Python');
 
 -- 35 FIND THE DEPARTMENT HAVING THE MAXIMUM NUMBER OF STUDENTS 
 CREATE VIEW DEPARTMENTWISE_STUDENT_COUNT AS
@@ -239,6 +239,15 @@ ON E.course_id=C.course_id
 GROUP BY student_name
 HAVING course_name IN ('Java') AND NOT IN ('Python');
 
-
+-- 40 FIND STUDENTS WHO ENROLLED IN EVERY AVAILABLE COURSES
+SELECT student_name FROM students S 
+JOIN enrollments E 
+ON S.student_id=E.student_id
+JOIN courses C 
+ON E.course_id=C.course_id
+GROUP BY student_name
+HAVING course_name IN (
+    SELECT course_name FROM courses
+);
 
 
