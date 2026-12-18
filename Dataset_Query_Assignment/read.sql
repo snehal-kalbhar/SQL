@@ -194,4 +194,16 @@ ON C.course_id=E.course_id
 GROUP BY student_name
 HAVING course_name IN('Java','Python');
 
+-- 35 FIND THE DEPARTMENT HAVING THE MAXIMUM NUMBER OF STUDENTS 
+CREATE VIEW DEPARTMENTWISE_STUDENT_COUNT AS
+( SELECT department_name, COUNT(*) AS TOTAL_COUNT FROM students S 
+  JOIN departments D 
+  ON S.department_id=D.department_id
+  GROUP BY department_name
+);
+SELECT department_name, MAX(TOTAL_COUNT) FROM DEPARTMENTWISE_STUDENT_COUNT ;
+
+
+
+
 
