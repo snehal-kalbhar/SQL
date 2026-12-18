@@ -51,7 +51,8 @@ INSERT INTO students
 (107, 'Akash', 'akash@gmail.com', 22, 'Male', 4, '2024-06-25'),
 (108, 'Neha', 'neha@gmail.com', 21, 'Female', 5, '2024-06-28'),
 (109, 'Vikas', 'vikas@gmail.com', 24, 'Male', 2, '2024-07-01'),
-(110, 'Anjali', 'anjali@gmail.com', 22, 'Female', 1, '2024-07-05');
+(110, 'Anjali', 'anjali@gmail.com', 22, 'Female', 1, '2024-07-05'),
+(111, 'Anjuu', 'anjuu@gmail.com', 22, 'Female', 1, '2024-07-05');
 
 CREATE TABLE student_profiles (
     profile_id INT PRIMARY KEY,
@@ -74,7 +75,8 @@ INSERT INTO student_profiles
 (7, 107, '9876543216', 'Nashik', 'Gangapur Road'),
 (8, 108, '9876543217', 'Pune', 'Baner'),
 (9, 109, '9876543218', 'Mumbai', 'Thane'),
-(10, 110, '9876543219', 'Pune', 'Viman Nagar');
+(10, 110, '9876543219', 'Pune', 'Viman Nagar'),
+(11, 111, '9876543220', 'Pune', 'Viman Nagar');
 
 CREATE TABLE courses (
     course_id INT PRIMARY KEY,
@@ -125,4 +127,37 @@ INSERT INTO enrollments
 (17, 110, 206, '2024-08-22', 93, 'Completed'),
 (18, 101, 202, '2024-09-01', 76, 'Completed'),
 (19, 105, 204, '2024-09-05', 88, 'Completed'),
-(20, 108, 201, '2024-09-10', 79, 'Completed');
+(20, 108, 201, '2024-09-10', 79, 'Completed'),
+(21, 111, 201, '2024-07-10', 85, 'Completed'),
+(22, 111, 202, '2024-07-10', 85, 'Completed'),
+(23, 111, 203, '2024-07-10', 85, 'Completed'),
+(24, 111, 204, '2024-07-10', 85, 'Completed'),
+(25, 111, 205, '2024-07-10', 85, 'Completed'),
+(26, 111, 206, '2024-07-10', 85, 'Completed');
+
+-- 35 FIND THE DEPARTMENT HAVING THE MAXIMUM NUMBER OF STUDENTS 
+CREATE VIEW DEPARTMENTWISE_STUDENT_COUNT AS
+( SELECT department_name, COUNT(*) AS TOTAL_COUNT FROM students S 
+  JOIN departments D 
+  ON S.department_id=D.department_id
+  GROUP BY department_name
+);
+
+
+-- 37 FIND THE COURSE HAVING THE MAXIMUM NUMBER OF ENROLLMENTS
+CREATE VIEW COURSES_ENROLLMENT_COUNT AS 
+(
+SELECT course_name, COUNT(*) TOTAL_ENROLLMENTS FROM courses C 
+JOIN enrollments E 
+ON C.course_id=E.course_id
+GROUP BY course_name
+);
+
+-- 38 find the course having the highest average marks
+CREATE VIEW COURSES_AVG_MARKS AS 
+(
+SELECT course_name, AVG(marks) AS AVG_MARKS FROM courses C 
+JOIN enrollments E 
+ON C.course_id=E.course_id
+GROUP BY course_name
+);

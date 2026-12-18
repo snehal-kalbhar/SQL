@@ -244,8 +244,7 @@ JOIN enrollments E
 ON S.student_id=E.student_id
 JOIN courses C 
 ON E.course_id=C.course_id
-GROUP BY student_name
-HAVING course_name IN (
+WHERE course_name = ALL(
     SELECT course_name FROM courses
 );
 
