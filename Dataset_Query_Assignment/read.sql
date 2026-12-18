@@ -239,13 +239,13 @@ WHERE C.course_name IN ('Java') AND student_name NOT IN (
 );
 
 -- 40 FIND STUDENTS WHO ENROLLED IN EVERY AVAILABLE COURSES
-SELECT student_name FROM students S 
-JOIN enrollments E 
-ON S.student_id=E.student_id
-JOIN courses C 
-ON E.course_id=C.course_id
-WHERE course_name = ALL(
-    SELECT course_name FROM courses
+SELECT S.student_name
+FROM students S
+JOIN enrollments E
+    ON S.student_id = E.student_id
+GROUP BY S.student_id, S.student_name
+HAVING COUNT(DISTINCT E.course_id) = (
+    SELECT COUNT(*)
+    FROM courses
 );
-
 
