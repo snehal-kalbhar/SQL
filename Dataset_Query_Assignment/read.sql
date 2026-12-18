@@ -186,21 +186,19 @@ ON C.course_id=E.course_id
 WHERE course_name IN ('Java');
 
 -- 34 FIND STUDENTS WHO ENROLLED IN BOTH JAVA AND PYTHON
-SELECT student_name, COUNT(*) FROM students S
+SELECT student_name FROM students S
 JOIN enrollments E 
 ON S.student_id=E.student_id
 JOIN courses C 
 ON C.course_id=E.course_id
-GROUP BY student_name
-HAVING course_name IN ('Java','Python');
-
--- 35 FIND THE DEPARTMENT HAVING THE MAXIMUM NUMBER OF STUDENTS 
-CREATE VIEW DEPARTMENTWISE_STUDENT_COUNT AS
-( SELECT department_name, COUNT(*) AS TOTAL_COUNT FROM students S 
-  JOIN departments D 
-  ON S.department_id=D.department_id
-  GROUP BY department_name
+WHERE course_name = 'Java' AND S.student_id IN (
+    SELECT E1.student_id FROM enrollments E1
+    JOIN courses C1
+    ON C1.course_id=E1.course_id
+    WHERE C1.course_name IN ('Python')
 );
+
+-- 35 FIND THE DEPARTMENT HAVING THE MAXIMUM NUMBER OF STUDENTS
 SELECT department_name, MAX(TOTAL_COUNT) FROM DEPARTMENTWISE_STUDENT_COUNT ;
 
 
@@ -211,23 +209,9 @@ WHERE marks<(
 );
 
 -- 37 FIND THE COURSE HAVING THE MAXIMUM NUMBER OF ENROLLMENTS
-CREATE VIEW COURSES_ENROLLMENT_COUNT AS 
-(
-SELECT course_name, COUNT(*) TOTAL_ENROLLMENTS FROM courses C 
-JOIN enrollments E 
-ON C.course_id=E.course_id
-GROUP BY course_name
-);
 SELECT course_name, MAX(TOTAL_ENROLLMENTS) FROM COURSES_ENROLLMENT_COUNT;
 
 -- 38 find the course having the highest average marks
-CREATE VIEW COURSES_AVG_MARKS AS 
-(
-SELECT course_name, AVG(marks) AS AVG_MARKS FROM courses C 
-JOIN enrollments E 
-ON C.course_id=E.course_id
-GROUP BY course_name
-);
 SELECT course_name, MAX(AVG_MARKS) FROM COURSES_AVG_MARKS;
 
 -- 39 find students who enrolled in Java but not Python
