@@ -212,13 +212,13 @@ WHERE marks<(
 );
 
 -- 37 FIND THE COURSE HAVING THE MAXIMUM NUMBER OF ENROLLMENTS
-SELECT course_name FROM COURSES_ENROLLMENT_COUNT
+SELECT * FROM COURSES_ENROLLMENT_COUNT
 WHERE TOTAL_ENROLLMENTS=(
     SELECT MAX(TOTAL_ENROLLMENTS) FROM COURSES_ENROLLMENT_COUNT
 );
 
 -- 38 find the course having the highest average marks
-SELECT course_name FROM COURSES_AVG_MARKS
+SELECT * FROM COURSES_AVG_MARKS
 WHERE AVG_MARKS=(
     SELECT MAX(AVG_MARKS) FROM COURSES_AVG_MARKS
 );
@@ -229,8 +229,14 @@ JOIN enrollments E
 ON S.student_id=E.student_id
 JOIN courses C 
 ON E.course_id=C.course_id
-GROUP BY student_name
-HAVING course_name IN ('Java') AND NOT IN ('Python');
+WHERE C.course_name IN ('Java') AND student_name NOT IN (
+    SELECT student_name FROM students S1 
+    JOIN enrollments E1 
+    ON S1.student_id=E1.student_id
+    JOIN courses C1 
+    ON E1.course_id=C1.course_id
+    WHERE C1.course_name='Python'
+);
 
 -- 40 FIND STUDENTS WHO ENROLLED IN EVERY AVAILABLE COURSES
 SELECT student_name FROM students S 
