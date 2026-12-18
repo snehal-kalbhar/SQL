@@ -220,6 +220,16 @@ GROUP BY course_name
 );
 SELECT course_name, MAX(TOTAL_ENROLLMENTS) FROM COURSES_ENROLLMENT_COUNT;
 
+-- 38 find the course having the highest average marks
+CREATE VIEW COURSES_AVG_MARKS AS 
+(
+SELECT course_name, AVG(marks) AS AVG_MARKS FROM courses C 
+JOIN enrollments E 
+ON C.course_id=E.course_id
+GROUP BY course_name
+);
+SELECT course_name, MAX(AVG_MARKS) FROM COURSES_AVG_MARKS;
+
 
 
 
