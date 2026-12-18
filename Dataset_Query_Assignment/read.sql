@@ -218,7 +218,10 @@ WHERE TOTAL_ENROLLMENTS=(
 );
 
 -- 38 find the course having the highest average marks
-SELECT course_name, MAX(AVG_MARKS) FROM COURSES_AVG_MARKS;
+SELECT course_name FROM COURSES_AVG_MARKS
+WHERE AVG_MARKS=(
+    SELECT MAX(AVG_MARKS) FROM COURSES_AVG_MARKS
+);
 
 -- 39 find students who enrolled in Java but not Python
 SELECT student_name FROM students S 
